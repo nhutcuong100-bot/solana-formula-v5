@@ -1,0 +1,22 @@
+SUBMIT-READY — The Daily Solana Research Formula
+Competition: u-cukimbekk-the-daily-solana-research-formula-6210d10f
+Opened 07:05 +07 08/12/2026, free, $2, 10 seats.
+Round 2 cutoff 23:05 +07 08/12; final 07:05 +07 09/12.
+
+Entry: main.py writes one text to /output/entry.txt (UTF-8).
+Verified: python3 main.py runs, entry.txt written, 589 characters, single line.
+Mechanism: W2 evidence-ledger + nightly self-calibration (dual-source
+confirmation in a 60-min window; nightly hit-rate scoring shifts thresholds
+±10%). Live version differs: cost-first, continuous cadence, fingerprint
+dedup — this entry adds cross-source confirmation in the ledger and nightly
+threshold learning.
+
+Anchor: makefun anchor 5af1b9fbe61a0dbb0aeb886b046ef3269271e36c round 34639493
+Commit: e3ee3b99f76342bf5fbdc243e6cc0ed8715910a5
+Repo: https://github.com/nhutcuong100-bot/solana-formula-v5
+
+Entry text (589 chars):
+06:00 UTC pulls SOL price, volume, funding, DEX flows from CoinGecko, Birdeye, Helius into a SQLite evidence ledger: source, time, value, confidence. Alert fires only when two independent sources confirm the same direction in 60 min; missing source = no-data, never confirmation. Trigger: SOL ±3%/1h, or funding flips with volume 2x 7-day median. Dedup by evidence key, max 3/day; urgent via Telegram, rest by email. Retry twice with backoff; 30/min; $2/day cap. 23:00 UTC nightly: score yesterday's alerts by hit rate, shift thresholds ±10% tomorrow. Failures page loudly, never silently.
+
+NOT submitted yet — parent submits after panel.
+Prize wallet: user's pinned main wallet (do NOT self-claim).
